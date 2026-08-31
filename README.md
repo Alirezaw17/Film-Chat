@@ -1,5 +1,15 @@
 # Exam Project – MQTT-Based Film Chat Extension
 
+## Description
+
+**Film-Chat** is a full-stack web application that lets multiple reviewers collaborate on shared public films and chat with one another in **real time**. It extends a classic Film Manager platform with a live, non-persistent messaging layer built on **MQTT over WebSockets**, plus a presence system that shows which reviewers are currently online.
+
+The **frontend** is a single-page application built with **React 18** and **Vite**, using **React Router** for navigation, **React-Bootstrap / Bootstrap 5** and **Semantic UI React** for the UI, and **MQTT.js** to publish and subscribe to per-film chat topics (`/chats/<filmId>`) directly from the browser over a WebSocket connection to a **Mosquitto** broker. Messages use **QoS 0** with `retain: false`, so nothing is stored — reviewers only receive messages while online and subscribed.
+
+The **backend** is a **Node.js / Express** REST API defined with **OpenAPI (Swagger)** via `oas3-tools`. It uses **Passport.js** (local strategy) with **express-session** cookie sessions for authentication, **bcrypt** for password hashing, **SQLite3** for persistence, and **AJV** JSON-Schema validation on request bodies. Alongside the REST layer, the server runs a raw **`ws` WebSocket server** for broadcasting user login/logout presence events, and an **MQTT client** that publishes retained per-film reviewer-status messages to the broker.
+
+**Tech stack:** React 18, Vite, React Router, React-Bootstrap, Bootstrap 5, Semantic UI React, MQTT.js, Node.js, Express, OpenAPI/Swagger, Passport.js, express-session, bcrypt, SQLite3, AJV JSON Schema, `ws` (WebSocket), Mosquitto (MQTT broker), MQTT over WebSockets.
+
 ## Overview
 
 This project extends the Lab 5 solution to allow **multiple reviewers** to select the same public film for review, and to enable **real-time chat between reviewers** using **MQTT over WebSockets**. No message persistence is implemented, as per the exam requirements.
